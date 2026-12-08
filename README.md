@@ -116,7 +116,7 @@ All configuration is via environment variables (not loaded from `.env` files by 
 Checked-in examples for the production deployment at `https://wenku.qianxuesen.org/`:
 
 - `deploy/systemd/qian-wenku-web.service` — gunicorn service
-- `deploy/nginx/wenku.qianxuesen.org.conf` — site config (per-client rate limits on login, account, search, API, and MCP)
+- `deploy/nginx/wenku.qianxuesen.org.conf` — site config (per-client rate limits on account, search, API, and MCP; /login is left to the app's Turnstile and per-email cap)
 - `deploy/nginx/cloudflare-real-ip.conf` — install in `/etc/nginx/conf.d/`; restores real client addresses behind Cloudflare so those rate limits key on clients, not edge nodes. Refresh the ranges from <https://www.cloudflare.com/ips-v4> and <https://www.cloudflare.com/ips-v6> periodically.
 - `deploy/www/` — static landing page for `https://www.qianxuesen.org/`
 
